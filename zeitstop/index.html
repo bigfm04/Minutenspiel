@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#10100f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zeitstop">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>ZEITSTOP</title>
+<style>
+:root{--gold:#d4b36b;--gold2:#f0d99b;--muted:#aaa69b;--line:#d4b36b38;--white:#f5f1e7}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -15%,#4a4029 0%,#1d1b16 35%,#10100f 72%);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100svh;display:flex;justify-content:center;overscroll-behavior:none}.app{width:min(100%,560px);min-height:100svh;padding:env(safe-area-inset-top) 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{text-align:center;padding:clamp(20px,5vh,44px) 0 18px}.eyebrow{font-size:11px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}h1{font-size:clamp(29px,8vw,39px);letter-spacing:.04em;margin:7px 0 0;font-weight:850}.sub{color:var(--muted);font-size:13px;margin-top:7px}
+.panel{background:linear-gradient(145deg,#312e26e8,#191916f2);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 50px #0005,inset 0 1px #ffffff0b}
+.section{margin:10px 0 20px}.labelrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.label{font-weight:700;font-size:14px}.value{color:var(--gold2);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;width:100%;height:7px;border-radius:20px;background:linear-gradient(90deg,var(--gold),#77643b);outline:none;margin:10px 0;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:25px;height:25px;border-radius:50%;background:var(--gold2);border:4px solid #6c5830;box-shadow:0 0 0 4px #d4b36b25}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold2);border:4px solid #6c5830}
+.ends{display:flex;justify-content:space-between;color:#898477;font-size:11px}
+.rangebox{border:1px solid #d4b36b35;background:#151512;border-radius:17px;padding:15px 13px 13px;margin-top:12px}
+.rangehead{display:flex;justify-content:space-between;align-items:center;gap:8px}.rangehead strong{font-size:13px}.rangehead span{font-size:12px;color:var(--gold2)}
+.trackwrap{position:relative;padding:23px 4px 8px;margin-top:6px}.track{height:8px;background:#514b3d;border-radius:10px;position:relative}.active{position:absolute;height:8px;top:0;background:linear-gradient(90deg,#9e7d3e,var(--gold2));border-radius:10px;box-shadow:0 0 12px #d4b36b55}
+.bracket{position:absolute;top:-17px;height:13px;border-left:2px solid var(--gold2);border-right:2px solid var(--gold2);border-top:2px solid var(--gold2);border-radius:4px 4px 0 0}.arrow{position:absolute;top:-28px;transform:translateX(-50%);color:var(--gold2);font-size:12px;white-space:nowrap;font-weight:800}
+.ticks{display:flex;justify-content:space-between;margin-top:9px;gap:2px}.tick{font-size:10px;color:#8f897c;text-align:center;flex:1}.tick.activeTick{color:var(--gold2);font-weight:800}.rangefoot{font-size:11px;color:var(--muted);margin-top:11px;line-height:1.5}
+.btn{border:0;border-radius:15px;padding:17px 18px;font-size:15px;font-weight:850;letter-spacing:.04em;cursor:pointer;touch-action:manipulation;transition:transform .12s}.btn:active{transform:scale(.985)}.primary{background:linear-gradient(135deg,#e4c77f,#b38d49);color:#17140e;box-shadow:0 8px 25px #c19b4a30}.darkbtn{background:#292720;color:var(--white);border:1px solid var(--line)}.danger{background:#542923;color:#ffe4dc;border:1px solid #a34a40}.full{width:100%;margin-top:10px}.hidden{display:none!important}.note{text-align:center;color:#8e887b;font-size:11px;line-height:1.5;margin:16px 8px 0}
+.gamepanel{text-align:center;padding:22px 18px 20px;display:flex;flex-direction:column;justify-content:center;flex:1;min-height:min(690px,calc(100svh - 150px))}
+.roundline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.roundline b{color:var(--gold2);font-size:14px}
+.targetlabel{font-size:11px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-top:clamp(28px,6vh,52px)}
+.clock{font-size:clamp(43px,12vw,66px);font-weight:900;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--gold2);margin:10px 0 8px;min-height:1.2em;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.clock.running{opacity:0;filter:blur(8px);transition:opacity .15s}.clock.overtime{color:#e38a78}.hint{font-size:12px;color:var(--muted);min-height:18px}
+.action{width:min(100%,330px);height:clamp(82px,13vh,112px);border-radius:24px;font-size:clamp(22px,6vw,27px);margin:clamp(25px,6vh,48px) auto 22px;display:block;box-shadow:0 12px 30px #0005}
+.start{background:linear-gradient(135deg,#e2c47a,#a98543);color:#17140e}.stop{background:linear-gradient(135deg,#c55d50,#8f332d);color:white}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.resultbox{background:#151512;border:1px solid var(--line);border-radius:15px;padding:13px 8px}.resultbox span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}.resultbox strong{font-size:clamp(19px,5vw,25px);font-variant-numeric:tabular-nums;color:var(--gold2)}.resultbox.total strong{color:var(--white)}
+.detail{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6;min-height:20px}.gameactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.gameactions .btn{padding:14px 8px;font-size:13px}
+footer{margin-top:auto;text-align:center;padding:20px 0 3px;color:#6e695e;font-size:10px;letter-spacing:.18em}
+body.playing header{display:none}body.playing .app{padding-top:calc(10px + env(safe-area-inset-top))}body.playing footer{display:none}body.playing .gamepanel{border-color:#d4b36b50}
+@media(max-height:700px){body.playing .gamepanel{min-height:0;padding:16px}.targetlabel{margin-top:15px}.action{margin:18px auto 14px;height:74px}.results{margin-top:4px}.detail{margin-top:8px}.gameactions{margin-top:10px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="eyebrow">Reaktion · Timing · Präzision</div><h1>ZEITSTOP</h1><div class="sub">Triff die Zeit. Nicht zu früh. Nicht zu spät.</div></header>
+<section id="setup" class="panel">
+ <div class="section"><div class="labelrow"><div class="label">Anzahl der Runden</div><div class="value"><span id="roundVal">5</span></div></div><input id="rounds" type="range" min="1" max="10" step="1" value="5" aria-label="Anzahl der Runden"><div class="ends"><span>1 Runde</span><span>10 Runden</span></div></div>
+ <div class="section" style="margin-bottom:4px"><div class="labelrow"><div class="label">Unterste Zeit</div><div class="value"><span id="baseVal">4</span><small style="font-size:12px;color:var(--muted)"> Sek.</small></div></div><input id="base" type="range" min="1" max="60" step="1" value="4" aria-label="Unterste Zeit in Sekunden"><div class="ends"><span>1 Sekunde</span><span>60 Sekunden</span></div></div>
+ <div class="rangebox"><div class="rangehead"><strong>Dein Zeitbereich</strong><span id="rangeText">4–8 Sekunden</span></div><div class="trackwrap"><div class="arrow" id="arrow">5 Runden</div><div class="bracket" id="bracket"></div><div class="track"><div class="active" id="active"></div></div><div class="ticks" id="ticks"></div></div><div class="rangefoot" id="rangeFoot"></div></div>
+ <button id="begin" class="btn primary full">SPIEL STARTEN&nbsp; →</button><div class="note">Jede Zielzeit kommt genau einmal vor. Keine Wiederholungen.</div>
+</section>
+<section id="game" class="panel gamepanel hidden">
+ <div class="roundline"><span>ZEITSTOP</span><b id="roundDisplay">RUNDE 1 / 5</b></div>
+ <div class="targetlabel" id="targetLabel">Deine Zielzeit</div><div class="clock" id="clock">00:04:000</div><div class="hint" id="hint">Merke dir die Zielzeit.</div>
+ <button id="mainAction" class="btn action start">START</button>
+ <div class="results"><div class="resultbox"><span>Differenz dieser Runde</span><strong id="roundDiff">—</strong></div><div class="resultbox total"><span>Gesamtdifferenz</span><strong id="totalDiff">00:00:000</strong></div></div>
+ <div class="detail" id="detail">Starte die Zeit und stoppe möglichst genau bei deiner Zielzeit.</div>
+ <div class="gameactions"><button id="leave" class="btn danger">← Verlassen</button><button id="next" class="btn darkbtn hidden">Weiter →</button></div>
+</section>
+<footer>ZEITSTOP · DAS SPIEL</footer></main>
+<script>
+const $=id=>document.getElementById(id),rounds=$('rounds'),base=$('base');
+let targets=[],roundIndex=0,total=0,targetMs=0,startAt=0,raf=0,running=false,finished=false,wakeLock=null;
+const fmt=ms=>{ms=Math.max(0,Math.round(ms));let m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,x=ms%1000;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+':'+String(x).padStart(3,'0')};
+function updateSetup(){let n=+rounds.value,b=+base.value,top=b+n-1;$('roundVal').textContent=n;$('baseVal').textContent=b;$('rangeText').textContent=b+'–'+top+' Sekunden';$('rangeFoot').textContent=n+' '+(n===1?'Zielzeit':'unterschiedliche Zielzeiten')+': '+Array.from({length:n},(_,i)=>b+i).join(', ')+' Sekunden. Jede Zeit wird genau einmal gezogen.';
+let left=(b-1)/68*100,right=(top-1)/68*100,width=Math.max(1,right-left);$('active').style.left=left+'%';$('active').style.width=width+'%';$('bracket').style.left=left+'%';$('bracket').style.width=width+'%';$('arrow').style.left=(left+width/2)+'%';$('arrow').textContent=n+' '+(n===1?'Runde':'Runden');
+let vals=n<=6?Array.from({length:n},(_,i)=>b+i):[b,b+1,b+2,'…',top-1,top];$('ticks').replaceChildren(...vals.map(v=>{let e=document.createElement('span');e.className='tick activeTick';e.textContent=v;return e}));}
+rounds.addEventListener('input',updateSetup);base.addEventListener('input',updateSetup);updateSetup();
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function showRound(){targetMs=targets[roundIndex]*1000;$('roundDisplay').textContent='RUNDE '+(roundIndex+1)+' / '+targets.length;$('clock').className='clock';$('clock').textContent=fmt(targetMs);$('targetLabel').textContent='Deine Zielzeit';$('hint').textContent='Merke dir die Zielzeit.';$('mainAction').textContent='START';$('mainAction').className='btn action start';$('roundDiff').textContent='—';$('detail').textContent='Starte die Zeit und stoppe möglichst genau bei deiner Zielzeit.';$('next').classList.add('hidden');$('mainAction').classList.remove('hidden')}
+async function enterGameMode(){document.body.classList.add('playing');try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){}try{if('wakeLock'in navigator)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
+async function leaveGameMode(){document.body.classList.remove('playing');try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}try{if(wakeLock){await wakeLock.release();wakeLock=null}}catch(e){}}
+$('begin').addEventListener('click',async()=>{let n=+rounds.value,b=+base.value;targets=shuffle(Array.from({length:n},(_,i)=>b+i));roundIndex=0;total=0;finished=false;$('totalDiff').textContent=fmt(0);$('setup').classList.add('hidden');$('game').classList.remove('hidden');showRound();await enterGameMode()});
+function tick(){if(!running)return;let elapsed=performance.now()-startAt,remaining=targetMs-elapsed;$('clock').textContent=(remaining<0?'−':'')+fmt(Math.abs(remaining));$('clock').classList.toggle('overtime',remaining<0);raf=requestAnimationFrame(tick)}
+$('mainAction').addEventListener('click',()=>{if(!running){running=true;startAt=performance.now();$('mainAction').textContent='STOPP';$('mainAction').className='btn action stop';$('hint').textContent='';$('targetLabel').textContent='';$('clock').classList.add('running');raf=requestAnimationFrame(tick)}else{running=false;cancelAnimationFrame(raf);let elapsed=performance.now()-startAt,diff=Math.abs(elapsed-targetMs);total+=diff;$('clock').className='clock';$('clock').textContent=fmt(elapsed);$('targetLabel').textContent='Gemessene Zeit';$('hint').textContent='Zielzeit: '+fmt(targetMs);$('roundDiff').textContent=fmt(diff);$('totalDiff').textContent=fmt(total);$('mainAction').classList.add('hidden');$('detail').textContent=elapsed>=targetMs?'Zu spät gestoppt.':'Zu früh gestoppt.';if(roundIndex<targets.length-1){$('next').textContent='Nächste Runde →'}else{$('next').textContent='Spiel beenden';finished=true}$('next').classList.remove('hidden')}});
+$('next').addEventListener('click',()=>{if(finished){$('game').classList.add('hidden');$('setup').classList.remove('hidden');leaveGameMode();return}roundIndex++;showRound()});
+$('leave').addEventListener('click',()=>{running=false;cancelAnimationFrame(raf);$('game').classList.add('hidden');$('setup').classList.remove('hidden');leaveGameMode()});
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&document.body.classList.contains('playing')&&'wakeLock'in navigator){try{wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}});
+if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
