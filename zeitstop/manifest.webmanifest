@@ -10,10 +10,10 @@
   "lang": "de",
   "icons": [
     {
-      "src": "zeitstop-icon-v2.png",
+      "src": "bkk-zeitstop-icon.png",
       "sizes": "180x180",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
