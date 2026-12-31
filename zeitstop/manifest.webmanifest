@@ -10,15 +10,9 @@
   "lang": "de",
   "icons": [
     {
-      "src": "apple-touch-icon.png",
+      "src": "zeitstop-icon-v2.png",
       "sizes": "180x180",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
