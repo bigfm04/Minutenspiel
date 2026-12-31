@@ -1,19 +1,18 @@
 {
   "name": "ZEITSTOP – Das Spiel",
   "short_name": "ZEITSTOP",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/Minutenspiel/zeitstop/index.html",
+  "scope": "/Minutenspiel/zeitstop/",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#10100f",
   "theme_color": "#10100f",
   "lang": "de",
   "icons": [
     {
-      "src": "bkk-zeitstop-icon.png",
-      "sizes": "180x180",
+      "src": "/Minutenspiel/zeitstop/bkk-zeitstop-icon-v3.png",
+      "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
